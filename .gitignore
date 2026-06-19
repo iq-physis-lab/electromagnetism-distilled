@@ -1,0 +1,177 @@
+# =============================================================================
+# Electromagnetism Distilled — .gitignore  (Physis L1)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy cache ──────────────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 맥스웰·전자기 시뮬레이션 산출물 ──────────────────────────────────────────
+# FDTD 필드 스냅샷, 경계값 완화 반복, 복사장 그리드의 직렬화 결과
+fdtd_runs/
+field_snapshots/
+relaxation_runs/
+radiation_fields/
+dispersion_scans/
+*.field
+*.fdtd
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 전기력선·플럭스 · 가우스 대칭
+# Ch2: 변위전류(축전기 틈) · 패러데이 유도 · 경계조건
+# Ch3: 파동 전파 · E⊥B⊥k · 포인팅 · 쌍극자 복사 도넛
+# Ch4: 게이지 변환 불변성 · 아로노프–봄 간섭 위상
+# Ch5: 로런츠 변환 장 · F_μν · 운동 전하 수축
+# Ch6: 분산·굴절률 n(ω) · 크라머스–크로니히 · 플라스마 차단
+# Ch7: FDTD 펄스 c 전파 · 라플라스 등전위선 · 복사 패턴
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── Parameter sweeps ─────────────────────────────────────────────────────────
+# 주파수 ω sweep · 격자 해상도 sweep · Courant 수 sweep
+sweeps/
+freq_studies/
+grid_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+fdtd_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 증명·유도 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# data/ 디렉토리 (참조 데이터 보존)
+data/
+datasets/
+raw/
+processed/
+!data/.gitkeep
